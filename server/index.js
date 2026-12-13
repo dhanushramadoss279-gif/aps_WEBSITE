@@ -203,7 +203,7 @@ app.get(['/admin', '/admin.html'], (req, res, next) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   sendPage('admin.html')(req, res, next);
 });
-for (const f of ['robots.txt', 'sitemap.xml', 'site.webmanifest', '404.html']) app.get(`/${f}`, sendPage(f));
+for (const f of ['robots.txt', 'sitemap.xml', 'site.webmanifest', '404.html', 'favicon.ico']) app.get(`/${f}`, sendPage(f));
 app.use('/assets', express.static(path.join(ROOT, 'assets'), { maxAge: '7d', fallthrough: false, index: false }));
 
 app.use((req, res) => {

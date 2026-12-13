@@ -1,85 +1,81 @@
 // Builds optimised web images from assets/originals into assets/img.
 //   npm run images
 // - every photo -> WebP at its original size (photos are never upscaled)
-// - logo -> original colour logo plus a reversed "light" version for dark backgrounds
-// - favicon / apple-touch icon from the logo mark
-// - og-image.jpg (1200x630) for social sharing
+// - logo -> assets/images/aps-logo.png, an exact copy of the company logo (never recoloured or stretched)
+// - favicon.ico, favicon-32, apple-touch-icon and app icon from the logo's triangle mark
+// - og-image.jpg (1200x630): a real project photo with the logo on a white panel
 import sharp from 'sharp';
-import { readdir, mkdir } from 'node:fs/promises';
+import { readdir, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(root, 'assets/originals');
 const OUT = path.join(root, 'assets/img');
-const WHITE = [0xff, 0xff, 0xff];
-const LIGHT_GREY = [0xc9, 0xcc, 0xd6];
+const LOGO_DIR = path.join(root, 'assets/images');
+const NAVY = '#052986';
 
 await mkdir(OUT, { recursive: true });
+await mkdir(LOGO_DIR, { recursive: true });
 
+// Source files that are not gallery photos.
+const SKIP = new Set(['logo', 'hero-banner']);
 const files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f));
 for (const f of files) {
   const name = f.replace(/\.(jpe?g|png)$/i, '');
-  if (name === 'logo' || name === 'hero-banner') continue;
+  if (SKIP.has(name)) continue;
   await sharp(path.join(SRC, f)).webp({ quality: 80, effort: 6 }).toFile(path.join(OUT, `${name}.webp`));
 }
 
-// Logo: the original colour logo (for light backgrounds) and a reversed version for dark
-// backgrounds (blue becomes white, grey becomes a light grey).
+// Logo: exact copy (280 x 226, transparent background). Used everywhere the logo appears.
 const logoSrc = path.join(SRC, 'logo.png');
-await sharp(logoSrc).png().toFile(path.join(OUT, 'logo.png'));
-await sharp(logoSrc).webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(OUT, 'logo.webp'));
-const { data, info } = await sharp(logoSrc).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-const out = Buffer.alloc(info.width * info.height * 4);
-for (let i = 0; i < data.length; i += 4) {
-  const [r, , b, a] = [data[i], data[i + 1], data[i + 2], data[i + 3]];
-  const col = b - r > 40 ? WHITE : LIGHT_GREY; // blue -> white, grey -> light grey
-  out[i] = col[0]; out[i + 1] = col[1]; out[i + 2] = col[2]; out[i + 3] = a;
-}
-const light = sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } });
-await light.clone().png().toFile(path.join(OUT, 'logo-light.png'));
-await light.clone().webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(OUT, 'logo-light.webp'));
+await sharp(logoSrc).png({ compressionLevel: 9 }).toFile(path.join(LOGO_DIR, 'aps-logo.png'));
 
-// Hero background: the building photo from the company banner (its right-hand side, without the text).
-await sharp(path.join(SRC, 'hero-banner.png'))
-  .extract({ left: 548, top: 0, width: 672, height: 622 })
-  .webp({ quality: 84, effort: 6 })
-  .toFile(path.join(OUT, 'hero-house.webp'));
-
-// Horizontal version of the same logo for the header: the mark on the left, the wordmark on the right.
-{
-  const MARK_H = 152;
-  const markImg = await sharp(logoSrc).extract({ left: 40, top: 0, width: 196, height: MARK_H }).png().toBuffer();
-  const textH = 82;
-  const textImg = await sharp(logoSrc).extract({ left: 0, top: 154, width: info.width, height: 64 })
-    .resize({ height: textH, kernel: 'lanczos3' }).png().toBuffer();
-  const textW = (await sharp(textImg).metadata()).width;
-  const W = 196 + 18 + textW;
-  const H = MARK_H;
-  const lockup = sharp({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([{ input: markImg, left: 0, top: 0 }, { input: textImg, left: 196 + 18, top: H - textH - 8 }]);
-  const buf = await lockup.png().toBuffer();
-  const trimmed = await sharp(buf).trim({ threshold: 1 }).png().toBuffer();
-  await sharp(trimmed).png().toFile(path.join(OUT, 'logo-h.png'));
-  await sharp(trimmed).webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(OUT, 'logo-h.webp'));
-  const m = await sharp(trimmed).metadata();
-  console.log(`logo-h ${m.width}x${m.height}`);
-}
-
-// Favicon / app icons from the triangle mark (the part of the logo above the wordmark).
+// Icons from the triangle mark (the part of the logo above the wordmark), on white.
 const mark = await sharp(logoSrc).extract({ left: 40, top: 0, width: 196, height: 152 }).png().toBuffer();
-for (const [size, file] of [[32, 'favicon-32.png'], [180, 'apple-touch-icon.png'], [512, 'icon-512.png']]) {
-  const inner = Math.round(size * (size === 32 ? 0.94 : 0.76));
+async function icon(size, ratio) {
+  const inner = Math.round(size * ratio);
   const m = await sharp(mark).resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer();
-  await sharp({ create: { width: size, height: size, channels: 4, background: '#ffffff' } })
-    .composite([{ input: m, gravity: 'center' }]).png().toFile(path.join(OUT, file));
+  return sharp({ create: { width: size, height: size, channels: 4, background: '#ffffff' } })
+    .composite([{ input: m, gravity: 'center' }]).png().toBuffer();
+}
+await writeFile(path.join(OUT, 'favicon-32.png'), await icon(32, 0.94));
+await writeFile(path.join(OUT, 'apple-touch-icon.png'), await icon(180, 0.76));
+await writeFile(path.join(OUT, 'icon-512.png'), await icon(512, 0.76));
+
+// favicon.ico (16, 32 and 48 px, PNG-encoded entries) served from the site root.
+{
+  const sizes = [16, 32, 48];
+  const pngs = await Promise.all(sizes.map((s) => icon(s, 0.94)));
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0); header.writeUInt16LE(1, 2); header.writeUInt16LE(sizes.length, 4);
+  const dir = Buffer.alloc(16 * sizes.length);
+  let offset = 6 + dir.length;
+  sizes.forEach((s, i) => {
+    const e = i * 16;
+    dir.writeUInt8(s, e); dir.writeUInt8(s, e + 1); dir.writeUInt8(0, e + 2); dir.writeUInt8(0, e + 3);
+    dir.writeUInt16LE(1, e + 4); dir.writeUInt16LE(32, e + 6);
+    dir.writeUInt32LE(pngs[i].length, e + 8); dir.writeUInt32LE(offset, e + 12);
+    offset += pngs[i].length;
+  });
+  await writeFile(path.join(root, 'favicon.ico'), Buffer.concat([header, dir, ...pngs]));
 }
 
-// Open Graph image: the company banner.
-await sharp(path.join(SRC, 'hero-banner.png'))
-  .resize(1200, 630, { fit: 'cover', position: 'left' })
-  .flatten({ background: '#ffffff' })
-  .jpeg({ quality: 84, mozjpeg: true })
-  .toFile(path.join(OUT, 'og-image.jpg'));
+// Open Graph image: a real APS project photo with the logo on a white panel and a navy band.
+{
+  const W = 1200, H = 630;
+  const panel = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="400"><rect width="420" height="400" rx="16" fill="#ffffff"/></svg>`);
+  const band = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="70"><polygon points="0,0 760,0 710,70 0,70" fill="${NAVY}"/></svg>`);
+  const logo = await sharp(logoSrc).resize({ width: 340 }).toBuffer();
+  await sharp(path.join(SRC, 'hero-glass-staircase.jpg'))
+    .resize(W, H, { fit: 'cover' })
+    .composite([
+      { input: panel, left: 60, top: 80 },
+      { input: logo, left: 100, top: 140 },
+      { input: band, left: 0, top: H - 70 },
+    ])
+    .jpeg({ quality: 84, mozjpeg: true })
+    .toFile(path.join(OUT, 'og-image.jpg'));
+}
 
-console.log(`Built ${files.length} images into assets/img`);
+console.log(`Built ${files.length - SKIP.size} photos, the logo, icons and og-image`);

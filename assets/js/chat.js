@@ -49,7 +49,7 @@ panel.setAttribute('aria-labelledby', 'chat-title');
 panel.hidden = true;
 panel.innerHTML = `
   <header class="chat__head">
-    <img class="chat__avatar" src="/assets/img/favicon-32.png" alt="" width="32" height="32">
+    <img class="chat__avatar" src="/assets/images/aps-logo.png" alt="" width="280" height="226">
     <div class="chat__id"><h2 id="chat-title">APS Assistant</h2><p><i></i>Online · Typically replies instantly</p></div>
     <button type="button" class="chat__icon-btn" data-act="reset" aria-label="Start a new conversation" title="New conversation"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" class="chat__icon-btn" data-act="close" aria-label="Close chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
