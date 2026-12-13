@@ -20,7 +20,7 @@ await mkdir(OUT, { recursive: true });
 const files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f));
 for (const f of files) {
   const name = f.replace(/\.(jpe?g|png)$/i, '');
-  if (name === 'logo') continue;
+  if (name === 'logo' || name === 'hero-banner') continue;
   await sharp(path.join(SRC, f)).webp({ quality: 80, effort: 6 }).toFile(path.join(OUT, `${name}.webp`));
 }
 
@@ -39,6 +39,12 @@ for (let i = 0; i < data.length; i += 4) {
 const light = sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } });
 await light.clone().png().toFile(path.join(OUT, 'logo-light.png'));
 await light.clone().webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(OUT, 'logo-light.webp'));
+
+// Hero background: the building photo from the company banner (its right-hand side, without the text).
+await sharp(path.join(SRC, 'hero-banner.png'))
+  .extract({ left: 548, top: 0, width: 672, height: 622 })
+  .webp({ quality: 84, effort: 6 })
+  .toFile(path.join(OUT, 'hero-house.webp'));
 
 // Horizontal version of the same logo for the header: the mark on the left, the wordmark on the right.
 {
@@ -69,16 +75,11 @@ for (const [size, file] of [[32, 'favicon-32.png'], [180, 'apple-touch-icon.png'
     .composite([{ input: m, gravity: 'center' }]).png().toFile(path.join(OUT, file));
 }
 
-// Open Graph image.
-const logoForOg = await sharp(path.join(OUT, 'logo-light.png')).resize({ height: 300 }).toBuffer();
-await sharp(path.join(SRC, 'hero-glass-staircase.jpg'))
-  .resize(1200, 630, { fit: 'cover' })
-  .modulate({ brightness: 0.45 })
-  .composite([
-    { input: { create: { width: 1200, height: 630, channels: 4, background: { r: 13, g: 19, b: 64, alpha: 0.55 } } } },
-    { input: logoForOg, top: 165, left: 80 },
-  ])
-  .jpeg({ quality: 82, mozjpeg: true })
+// Open Graph image: the company banner.
+await sharp(path.join(SRC, 'hero-banner.png'))
+  .resize(1200, 630, { fit: 'cover', position: 'left' })
+  .flatten({ background: '#ffffff' })
+  .jpeg({ quality: 84, mozjpeg: true })
   .toFile(path.join(OUT, 'og-image.jpg'));
 
 console.log(`Built ${files.length} images into assets/img`);

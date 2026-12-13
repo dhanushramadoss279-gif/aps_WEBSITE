@@ -12,36 +12,16 @@ const WA_NUMBER = '919845253244';
 
 /* ---------------- header ---------------- */
 const header = $('.site-header');
-const burger = $('#burger');
-const mmenu = $('#mobile-menu');
 let lastY = scrollY;
 
+// The navigation links are always visible (no hamburger menu), on mobile too.
 function onScrollHeader() {
   const y = scrollY;
   header.classList.toggle('is-scrolled', y > 40);
-  const menuOpen = root.classList.contains('menu-open');
-  header.classList.toggle('is-hidden', !menuOpen && y > 640 && y > lastY + 4);
+  header.classList.toggle('is-hidden', y > 640 && y > lastY + 4);
   if (y < lastY - 4 || y < 640) header.classList.remove('is-hidden');
   lastY = y;
 }
-
-function setMenu(open) {
-  root.classList.toggle('menu-open', open);
-  burger.setAttribute('aria-expanded', String(open));
-  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  if (open) {
-    mmenu.hidden = false;
-    $('#main').inert = true;
-    requestAnimationFrame(() => $('a', mmenu)?.focus({ preventScroll: true }));
-  } else {
-    $('#main').inert = false;
-    setTimeout(() => { if (!root.classList.contains('menu-open')) mmenu.hidden = true; }, 700);
-  }
-}
-burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
-$$('a', mmenu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); burger.focus(); } });
-desktop.addEventListener('change', (e) => e.matches && setMenu(false));
 
 // animated nav indicator + scroll spy
 const navList = $('.nav__links');
@@ -70,6 +50,10 @@ const spy = new IntersectionObserver((entries) => {
     if (activeLink) activeLink.setAttribute('aria-current', 'true');
     navLinks.filter((l) => l !== activeLink).forEach((l) => l.removeAttribute('aria-current'));
     moveIndicator(activeLink);
+    // On narrow screens the link bar scrolls sideways: keep the active link in view.
+    if (activeLink && navList.scrollWidth > navList.clientWidth + 2) {
+      navList.scrollTo({ left: activeLink.offsetLeft - 16, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
   }
 }, { rootMargin: '-45% 0px -50% 0px' });
 Object.keys(spyMap).forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
