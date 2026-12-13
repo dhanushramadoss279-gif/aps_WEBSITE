@@ -1,7 +1,7 @@
 // Builds optimised web images from assets/originals into assets/img.
 //   npm run images
 // - every photo -> WebP at its original size (photos are never upscaled)
-// - logo -> original PNG plus a reversed "light" version for dark backgrounds
+// - logo -> original colour logo plus a reversed "light" version for dark backgrounds
 // - favicon / apple-touch icon from the logo mark
 // - og-image.jpg (1200x630) for social sharing
 import sharp from 'sharp';
@@ -12,9 +12,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(root, 'assets/originals');
 const OUT = path.join(root, 'assets/img');
-const GOLD = [0xc6, 0xa1, 0x5b];
-const WHITE = [0xf5, 0xf4, 0xf0];
-const CHARCOAL = '#101214';
+const WHITE = [0xff, 0xff, 0xff];
+const LIGHT_GREY = [0xc9, 0xcc, 0xd6];
 
 await mkdir(OUT, { recursive: true });
 
@@ -25,39 +24,60 @@ for (const f of files) {
   await sharp(path.join(SRC, f)).webp({ quality: 80, effort: 6 }).toFile(path.join(OUT, `${name}.webp`));
 }
 
-// Logo: keep the original, and derive a reversed version (warm-white wordmark, gold mark).
+// Logo: the original colour logo (for light backgrounds) and a reversed version for dark
+// backgrounds (blue becomes white, grey becomes a light grey).
 const logoSrc = path.join(SRC, 'logo.png');
 await sharp(logoSrc).png().toFile(path.join(OUT, 'logo.png'));
+await sharp(logoSrc).webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(OUT, 'logo.webp'));
 const { data, info } = await sharp(logoSrc).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 const out = Buffer.alloc(info.width * info.height * 4);
-for (let i = 0, o = 0; i < data.length; i += 4, o += 4) {
-  const [r, g, b, a] = [data[i], data[i + 1], data[i + 2], data[i + 3]];
-  const ink = 255 - Math.min(r, g, b); // distance from the white plate
-  const alpha = Math.max(0, Math.min(255, (ink - 30) * 1.25)) * (a / 255);
-  const col = r - b > 60 ? GOLD : WHITE; // the red triangle mark becomes gold
-  out[o] = col[0]; out[o + 1] = col[1]; out[o + 2] = col[2]; out[o + 3] = alpha;
+for (let i = 0; i < data.length; i += 4) {
+  const [r, , b, a] = [data[i], data[i + 1], data[i + 2], data[i + 3]];
+  const col = b - r > 40 ? WHITE : LIGHT_GREY; // blue -> white, grey -> light grey
+  out[i] = col[0]; out[i + 1] = col[1]; out[i + 2] = col[2]; out[i + 3] = a;
 }
 const light = sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } });
 await light.clone().png().toFile(path.join(OUT, 'logo-light.png'));
-await light.clone().webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(OUT, 'logo-light.webp'));
+await light.clone().webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(OUT, 'logo-light.webp'));
 
-// Favicon from the triangle mark (left part of the logo).
-const markW = Math.round(info.height * 1.05);
-const mark = await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } })
-  .extract({ left: 0, top: 0, width: markW, height: info.height }).png().toBuffer();
+// Horizontal version of the same logo for the header: the mark on the left, the wordmark on the right.
+{
+  const MARK_H = 152;
+  const markImg = await sharp(logoSrc).extract({ left: 40, top: 0, width: 196, height: MARK_H }).png().toBuffer();
+  const textH = 82;
+  const textImg = await sharp(logoSrc).extract({ left: 0, top: 154, width: info.width, height: 64 })
+    .resize({ height: textH, kernel: 'lanczos3' }).png().toBuffer();
+  const textW = (await sharp(textImg).metadata()).width;
+  const W = 196 + 18 + textW;
+  const H = MARK_H;
+  const lockup = sharp({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: markImg, left: 0, top: 0 }, { input: textImg, left: 196 + 18, top: H - textH - 8 }]);
+  const buf = await lockup.png().toBuffer();
+  const trimmed = await sharp(buf).trim({ threshold: 1 }).png().toBuffer();
+  await sharp(trimmed).png().toFile(path.join(OUT, 'logo-h.png'));
+  await sharp(trimmed).webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(OUT, 'logo-h.webp'));
+  const m = await sharp(trimmed).metadata();
+  console.log(`logo-h ${m.width}x${m.height}`);
+}
+
+// Favicon / app icons from the triangle mark (the part of the logo above the wordmark).
+const mark = await sharp(logoSrc).extract({ left: 40, top: 0, width: 196, height: 152 }).png().toBuffer();
 for (const [size, file] of [[32, 'favicon-32.png'], [180, 'apple-touch-icon.png'], [512, 'icon-512.png']]) {
-  const inner = Math.round(size * 0.74);
+  const inner = Math.round(size * (size === 32 ? 0.94 : 0.76));
   const m = await sharp(mark).resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer();
-  await sharp({ create: { width: size, height: size, channels: 4, background: CHARCOAL } })
+  await sharp({ create: { width: size, height: size, channels: 4, background: '#ffffff' } })
     .composite([{ input: m, gravity: 'center' }]).png().toFile(path.join(OUT, file));
 }
 
 // Open Graph image.
-const logoForOg = await sharp(path.join(OUT, 'logo-light.png')).resize(520).toBuffer();
+const logoForOg = await sharp(path.join(OUT, 'logo-light.png')).resize({ height: 300 }).toBuffer();
 await sharp(path.join(SRC, 'hero-glass-staircase.jpg'))
   .resize(1200, 630, { fit: 'cover' })
-  .modulate({ brightness: 0.55 })
-  .composite([{ input: logoForOg, gravity: 'southwest', top: 520, left: 60 }])
+  .modulate({ brightness: 0.45 })
+  .composite([
+    { input: { create: { width: 1200, height: 630, channels: 4, background: { r: 13, g: 19, b: 64, alpha: 0.55 } } } },
+    { input: logoForOg, top: 165, left: 80 },
+  ])
   .jpeg({ quality: 82, mozjpeg: true })
   .toFile(path.join(OUT, 'og-image.jpg'));
 

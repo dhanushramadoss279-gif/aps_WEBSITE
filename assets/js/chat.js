@@ -1,13 +1,12 @@
-// APS Fabrication — bilingual (English / தமிழ்) enquiry assistant widget.
+// APS Fabrication — enquiry assistant widget.
 // Talks to POST /api/chat; the AI provider and its API key live only on the server.
 const API_BASE = (document.querySelector('meta[name="aps:api-base"]')?.content || '').replace(/\/$/, '');
-const STORE = 'aps-chat-v1';
+const STORE = 'aps-chat-v2';
 const PHONE = '+91 98452 53244';
 const WA = 'https://wa.me/919845253244';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 600px)');
 
-const TAMIL = /[஀-௿]/;
 const L = {
   en: {
     offline: `I can't reach our assistant right now. Please try again in a moment, or call ${PHONE} / message us on WhatsApp.`,
@@ -15,16 +14,10 @@ const L = {
     call: 'Call us', wa: 'WhatsApp us', maps: 'Open in Google Maps',
     submitted: 'Enquiry submitted', ref: 'Reference',
   },
-  ta: {
-    offline: `இப்போது உதவியாளரைத் தொடர்புகொள்ள முடியவில்லை. சிறிது நேரம் கழித்து முயலவும், அல்லது ${PHONE} என்ற எண்ணில் அழைக்கவும் / WhatsApp-இல் செய்தி அனுப்பவும்.`,
-    busy: 'மிக வேகமாகச் செய்திகளை அனுப்புகிறீர்கள். ஒரு நிமிடம் கழித்து முயலவும், அல்லது WhatsApp-இல் தொடர்புகொள்ளவும்.',
-    call: 'அழைக்க', wa: 'WhatsApp', maps: 'Google Maps-இல் திறக்க',
-    submitted: 'கோரிக்கை சமர்ப்பிக்கப்பட்டது', ref: 'குறிப்பு எண்',
-  },
 };
 const WELCOME = {
-  text: 'Hello! I’m the APS Fabrication assistant. Ask me about our railings, gates, roofing, shutters and grills, our contact details and hours — or request a quote.\n\nவணக்கம்! நீங்கள் தமிழிலும் கேட்கலாம்.',
-  suggestions: ['Our services', 'Request a quote', 'Contact details', 'Business hours', 'கொட்டேஷன் வேண்டும்'],
+  text: 'Hello! I’m the APS Fabrication assistant. Ask me about our railings, gates, roofing, shutters and grills, our contact details and hours — or request a quote.',
+  suggestions: ['Our services', 'Request a quote', 'Contact details', 'Business hours'],
 };
 
 /* ---------- state ---------- */
@@ -47,7 +40,7 @@ fab.innerHTML = '<span class="chat-fab__ico" aria-hidden="true"><svg viewBox="0 
 
 const teaser = el('button', 'chat-teaser');
 teaser.type = 'button';
-teaser.innerHTML = '<b>Need a quote?</b><span>Ask me in English or தமிழ்</span>';
+teaser.innerHTML = '<b>Need a quote?</b><span>Ask our assistant — it only takes a minute</span>';
 
 const panel = el('section', 'chat');
 panel.id = 'chat-panel';
@@ -57,14 +50,14 @@ panel.hidden = true;
 panel.innerHTML = `
   <header class="chat__head">
     <img class="chat__avatar" src="/assets/img/favicon-32.png" alt="" width="32" height="32">
-    <div class="chat__id"><h2 id="chat-title">APS Assistant</h2><p><i></i>Replies in English &amp; தமிழ்</p></div>
+    <div class="chat__id"><h2 id="chat-title">APS Assistant</h2><p><i></i>Online · Typically replies instantly</p></div>
     <button type="button" class="chat__icon-btn" data-act="reset" aria-label="Start a new conversation" title="New conversation"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" class="chat__icon-btn" data-act="close" aria-label="Close chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </header>
   <div class="chat__log" role="log" aria-live="polite" aria-relevant="additions"></div>
   <form class="chat__form" novalidate>
     <label class="sr-only" for="chat-input">Type your message</label>
-    <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Type your message… / உங்கள் செய்தி…" autocomplete="off"></textarea>
+    <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Type your message…" autocomplete="off"></textarea>
     <button type="submit" class="chat__send" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </form>
   <p class="chat__note">Automated assistant — details are confirmed by our team. Prices are quoted per project.</p>`;
@@ -106,7 +99,7 @@ function actionLink(href, label, iconId, cls = '') {
 }
 
 function renderMessage(m, { animate = true } = {}) {
-  const t = L[m.lang || 'en'];
+  const t = L.en;
   const row = el('div', `chat__msg chat__msg--${m.role}${animate && !reduceMotion.matches ? ' is-new' : ''}`);
   const bubble = el('div', 'chat__bubble');
   if (m.role === 'bot') richText(bubble, m.text); else bubble.textContent = m.text;
@@ -202,7 +195,6 @@ function push(m) { state.messages.push(m); if (state.messages.length > 120) stat
 async function send(raw) {
   const text = String(raw || '').trim().slice(0, 1000);
   if (!text || busy) return;
-  if (TAMIL.test(text)) lang = 'ta'; else if (/[A-Za-z]{2,}/.test(text)) lang = 'en';
   input.value = ''; autosize();
   push({ role: 'user', text });
   busy = true; sendBtn.disabled = true;
@@ -220,15 +212,14 @@ async function send(raw) {
     try { data = await res.json(); } catch { /* not JSON */ }
     if (res.ok && data.ok && data.reply) {
       state.sessionId = data.sessionId || state.sessionId;
-      lang = data.language || lang;
-      msg = { role: 'bot', lang, text: data.reply, suggestions: data.suggestions, enquiry: data.enquiry, whatsapp: data.whatsapp, maps: data.maps, error: !!data.error };
+            msg = { role: 'bot', lang, text: data.reply, suggestions: data.suggestions, enquiry: data.enquiry, whatsapp: data.whatsapp, maps: data.maps, error: !!data.error };
     } else if (res.status === 429) {
-      msg = { role: 'bot', lang, text: L[lang].busy, whatsapp: WA, error: true };
+      msg = { role: 'bot', lang, text: L.en.busy, whatsapp: WA, error: true };
     } else {
-      msg = { role: 'bot', lang, text: L[lang].offline, whatsapp: WA, error: true };
+      msg = { role: 'bot', lang, text: L.en.offline, whatsapp: WA, error: true };
     }
   } catch {
-    msg = { role: 'bot', lang, text: L[lang].offline, whatsapp: WA, error: true };
+    msg = { role: 'bot', lang, text: L.en.offline, whatsapp: WA, error: true };
   }
   const wait = Math.max(0, 450 - (performance.now() - started));
   setTimeout(() => {

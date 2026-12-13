@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { useTempData } from './helpers.js';
 useTempData();
 process.env.AI_PROVIDER = 'offline';
-const { handleChat, detectLanguage } = await import('../server/chat/index.js');
+const { handleChat } = await import('../server/chat/index.js');
 const { listEnquiries } = await import('../server/db.js');
 
 async function run(messages) {
@@ -12,16 +12,10 @@ async function run(messages) {
   return last;
 }
 
-test('detects Tamil and keeps language for numbers', () => {
-  assert.equal(detectLanguage('வணக்கம்'), 'ta');
-  assert.equal(detectLanguage('hello'), 'en');
-  assert.equal(detectLanguage('9845012345', 'ta'), 'ta');
-});
-
-test('answers in Tamil, including the greeting', async () => {
-  const r = await run(['வணக்கம்']);
-  assert.equal(r.language, 'ta');
-  assert.match(r.reply, /^வணக்கம்/);
+test('greets in English', async () => {
+  const r = await run(['Hello']);
+  assert.equal(r.language, 'en');
+  assert.match(r.reply, /^Hello!/);
 });
 
 test('never invents prices', async () => {
@@ -41,13 +35,6 @@ test('collects and stores an English enquiry, confirming only after saving', asy
   assert.equal(saved.service, 'Window Grills');
   assert.equal(saved.phone, '+919845012345');
   assert.equal(saved.contact_time, 'Morning (9–12)');
-});
-
-test('collects a Tamil enquiry', async () => {
-  const r = await run(['கொட்டேஷன் வேண்டும்', 'முருகன்', '9876543210', 'தவிர்', 'கேட்டுகள் (Gates)', 'சென்னை', 'வீட்டிற்கு SS கேட் வேண்டும், 12 அடி', 'தவிர்', 'காலை (9–12)', 'ஆம், சமர்ப்பிக்கவும்']);
-  assert.equal(r.language, 'ta');
-  assert.ok(r.enquiry?.reference);
-  assert.match(r.reply, /சமர்ப்பிக்கப்பட்டது/);
 });
 
 test('cancel stops the flow without storing', async () => {

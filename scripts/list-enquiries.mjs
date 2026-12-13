@@ -7,7 +7,7 @@ const limit = Number(process.argv[2]) || 20;
 const { total, items } = listEnquiries({ limit });
 console.log(`${total} enquiries stored. Showing the latest ${items.length}:\n`);
 for (const e of items) {
-  console.log(`${e.reference}  ${e.created_at}  [${e.status}]  via ${e.source}${e.language === 'ta' ? ' (Tamil)' : ''}`);
+  console.log(`${e.reference}  ${e.created_at}  [${e.status}]  via ${e.source}`);
   console.log(`  ${e.name} · ${e.phone}${e.email ? ` · ${e.email}` : ''}`);
   console.log(`  ${e.service} · ${e.location}`);
   console.log(`  ${e.description.replace(/\n/g, '\n  ')}`);

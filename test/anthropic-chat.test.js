@@ -27,7 +27,7 @@ const server = http.createServer((req, res) => {
       return reply([{ type: 'text', text: out.ok ? `Submitted. Reference: ${out.reference}` : 'There was a problem.' }], 'end_turn');
     }
     if (/yes/i.test(last.content)) {
-      return reply([{ type: 'tool_use', id: 'toolu_1', name: 'submit_enquiry', input: { name: 'Priya', phone: '9845012345', email: null, service: 'Roofing', location: 'HSR Layout', requirements: 'Glass canopy over the entrance', budget: null, contact_time: 'Evening', language: 'en' } }], 'tool_use');
+      return reply([{ type: 'tool_use', id: 'toolu_1', name: 'submit_enquiry', input: { name: 'Priya', phone: '9845012345', email: null, service: 'Roofing', location: 'HSR Layout', requirements: 'Glass canopy over the entrance', budget: null, contact_time: 'Evening' } }], 'tool_use');
     }
     return reply([{ type: 'text', text: 'Hello from mock Claude.' }], 'end_turn');
   });

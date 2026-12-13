@@ -19,7 +19,7 @@ const el = (tag, text, cls) => { const n = document.createElement(tag); if (text
 function card(e, statuses) {
   const c = el('article', null, `enq${e.status === 'new' ? ' is-new' : ''}`);
   const head = el('div');
-  head.append(el('h2', `${e.name} — ${e.service}`), el('div', `${e.reference} · ${new Date(e.created_at).toLocaleString('en-IN')} · via ${e.source}${e.language === 'ta' ? ' · Tamil' : ''}`, 'enq__meta'));
+  head.append(el('h2', `${e.name} — ${e.service}`), el('div', `${e.reference} · ${new Date(e.created_at).toLocaleString('en-IN')} · via ${e.source}`, 'enq__meta'));
   const side = el('div', null, 'enq__side');
   const sel = el('select');
   sel.setAttribute('aria-label', `Status of ${e.reference}`);
@@ -43,7 +43,7 @@ function card(e, statuses) {
   row('Budget', e.budget);
   row('Contact time', e.contact_time);
   if (e.attachment) {
-    const b = el('button', `${e.attachment.originalName} (${(e.attachment.size / 1024 / 1024).toFixed(1)} MB)`, 'link-btn link-btn--gold');
+    const b = el('button', `${e.attachment.originalName} (${(e.attachment.size / 1024 / 1024).toFixed(1)} MB)`, 'link-btn link-btn--accent');
     b.type = 'button';
     b.addEventListener('click', () => download(`/enquiries/${e.id}/attachment`, e.attachment.originalName));
     row('Attachment', b);

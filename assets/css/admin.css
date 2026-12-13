@@ -1,26 +1,26 @@
-.admin { background: var(--charcoal); min-height: 100vh; }
-.admin__head { display: flex; align-items: center; gap: 24px; padding: 22px var(--pad); border-bottom: 1px solid var(--line); background: var(--black); }
-.admin__head img { height: 24px; width: auto; }
-.admin__head h1 { margin: 0; flex: 1; font: 500 14px/1 var(--f-display); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
-.admin__main { max-width: 1200px; margin: 0 auto; padding: 40px var(--pad) 80px; }
-.admin__login { max-width: 420px; display: grid; gap: 12px; margin: 60px auto; }
-.admin__login label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--steel-2); }
-.admin__login input, .admin__bar select { padding: 13px 14px; background: var(--black); border: 1px solid var(--line); color: var(--white); font: inherit; border-radius: 2px; }
-.admin__login input:focus, .admin__bar select:focus { outline: none; border-color: var(--gold); }
-.admin__msg { margin: 0; color: #f09584; font-size: 14px; min-height: 1em; }
+.admin { background: var(--bg-alt); min-height: 100vh; }
+.admin__head { display: flex; align-items: center; gap: 20px; padding: 14px var(--pad); border-bottom: 1px solid var(--line); background: #fff; }
+.admin__head img { height: 44px; width: auto; }
+.admin__head h1 { margin: 0; flex: 1; font: 700 18px/1.2 var(--f-display); color: var(--ink); }
+.admin__main { max-width: 1200px; margin: 0 auto; padding: 36px var(--pad) 80px; }
+.admin__login { max-width: 420px; display: grid; gap: 12px; margin: 60px auto; padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.admin__login label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.admin__login input, .admin__bar select { padding: 12px 14px; background: #fff; border: 1.5px solid var(--line-2); color: var(--ink); font: inherit; border-radius: 8px; }
+.admin__login input:focus, .admin__bar select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(35, 47, 142, .12); }
+.admin__msg { margin: 0; color: var(--danger); font-size: 14px; min-height: 1em; }
 .admin__bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-.admin__bar label { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--steel-2); }
-.admin__bar #count { flex: 1; color: var(--steel-2); font-size: 14px; }
+.admin__bar label { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.admin__bar #count { flex: 1; color: var(--muted); font-size: 14px; }
 .admin__list { display: grid; gap: 12px; margin-bottom: 24px; }
-.enq { border: 1px solid var(--line); background: var(--black); padding: 20px 22px; display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; }
-.enq.is-new { border-left: 3px solid var(--gold); }
-.enq h2 { margin: 0; font: 600 19px/1.3 var(--f-display); }
-.enq__meta { font-size: 13px; color: var(--steel); letter-spacing: .04em; }
+.enq { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 20px 22px; display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; box-shadow: var(--shadow-sm); }
+.enq.is-new { border-left: 4px solid var(--brand); }
+.enq h2 { margin: 0; font: 700 18px/1.3 var(--f-display); }
+.enq__meta { font-size: 13px; color: var(--muted); }
 .enq__side { grid-row: span 2; display: grid; gap: 8px; align-content: start; justify-items: end; }
-.enq__side select { padding: 8px 10px; background: var(--charcoal); border: 1px solid var(--line); color: var(--white); font: inherit; font-size: 14px; }
+.enq__side select { padding: 8px 10px; background: #fff; border: 1.5px solid var(--line-2); border-radius: 8px; color: var(--ink); font: inherit; font-size: 14px; }
 .enq dl { grid-column: 1; display: grid; grid-template-columns: 140px 1fr; gap: 6px 14px; margin: 8px 0 0; font-size: 15px; }
-.enq dt { color: var(--steel); }
-.enq dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.enq a { color: var(--gold-2); }
+.enq dt { color: var(--muted); }
+.enq dd { margin: 0; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.enq a { color: var(--brand); }
 .enq button.link-btn { padding: 0; }
 @media (max-width: 700px) { .enq { grid-template-columns: 1fr; } .enq__side { grid-row: auto; justify-items: start; } .enq dl { grid-template-columns: 1fr; } .enq dt { margin-top: 6px; } }

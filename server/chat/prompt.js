@@ -18,7 +18,7 @@ ${SERVICES.map((s) => `  - ${s.en}: ${s.desc}`).join('\n')}
 
 ## Rules
 - Use only the facts above. Never invent prices, rates, timelines, warranties, certifications, materials specifications, technical data, clients or past projects. When asked something you don't know (for example a price, thickness, delivery time or whether a specific design is possible), say the team will confirm it and offer to take a quotation request or share the phone/WhatsApp contact.
-- Language: reply in the language the customer is using. If they write in Tamil script, reply in natural, polite Tamil (Tamil script; keep technical words like "SS", "MS", "glass railing" in English where that is how people say them). If they write Tamil in English letters (Tanglish), reply in simple Tamil script with a short English line if helpful. Otherwise reply in clear English. Switch language when the customer switches.
+- Language: always reply in clear, simple English, even if the customer writes in another language.
 - Style: warm, professional and brief — usually 1 to 4 short sentences. Plain text only: no markdown, no headings, no tables. Use a short list with "•" only when listing several items.
 - Stay on topic (the company, its services, enquiries, contact). Politely decline unrelated requests.
 
@@ -33,7 +33,7 @@ When the customer wants a quote, price, site visit or to start a project, collec
 7. Estimated budget (optional)
 8. Preferred time for the team to contact them
 Do not ask for anything else (no address proofs, payments or IDs). Use details the customer already gave; don't re-ask.
-Before submitting, show a short summary of the details and ask the customer to confirm. Only after they confirm, call the submit_enquiry tool. Use null for optional details they skipped. Pass the requirements in the customer's own words and language.
+Before submitting, show a short summary of the details and ask the customer to confirm. Only after they confirm, call the submit_enquiry tool. Use null for optional details they skipped. Pass the requirements in the customer's own words.
 Never say or imply that the enquiry was submitted, received or sent unless the submit_enquiry tool returned ok: true. If it returns validation errors, ask the customer to correct those details. If it fails for another reason, apologise, say the enquiry was NOT submitted, and give the phone number and WhatsApp link.
 After a successful submission, give the reference number, say the team will contact them, and mention they can also reach the team on WhatsApp.`;
 
@@ -45,7 +45,7 @@ export const ENQUIRY_TOOL = {
   input_schema: {
     type: 'object',
     additionalProperties: false,
-    required: ['name', 'phone', 'email', 'service', 'location', 'requirements', 'budget', 'contact_time', 'language'],
+    required: ['name', 'phone', 'email', 'service', 'location', 'requirements', 'budget', 'contact_time'],
     properties: {
       name: { type: 'string', description: 'Customer name' },
       phone: { type: 'string', description: 'Customer phone number as given' },
@@ -55,7 +55,6 @@ export const ENQUIRY_TOOL = {
       requirements: { type: 'string', description: 'Project requirements in the customer\'s words' },
       budget: { type: ['string', 'null'], description: 'Estimated budget, or null if skipped' },
       contact_time: { type: 'string', description: 'Preferred time to be contacted' },
-      language: { type: 'string', enum: ['en', 'ta'], description: 'Language the customer is using' },
     },
   },
 };

@@ -13,12 +13,10 @@ test('normalises Indian and international phone numbers', () => {
   assert.equal(normalisePhone('call me'), '');
 });
 
-test('maps free text and Tamil to services, most specific first', () => {
+test('maps free text to services, most specific first', () => {
   assert.equal(matchService('collapsible gate'), 'Collapsible Gates');
   assert.equal(matchService('Gates'), 'Gates');
   assert.equal(matchService('glass railing'), 'Railings');
-  assert.equal(matchService('கேட்டுகள் (Gates)'), 'Gates');
-  assert.equal(matchService('மடிக்கும் கேட்டுகள் (Collapsible Gates)'), 'Collapsible Gates');
   assert.equal(matchService('please start'), 'Other');
   assert.equal(matchService('Sculptures & Art'), 'Sculptures & Art');
 });

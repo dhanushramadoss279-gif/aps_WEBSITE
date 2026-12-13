@@ -2,7 +2,7 @@
   "name": "aps-fabrication-website",
   "version": "2.0.0",
   "private": true,
-  "description": "APS Fabrication website with quotation API and bilingual (English/Tamil) enquiry chatbot",
+  "description": "APS Fabrication website with quotation API and enquiry chatbot",
   "type": "module",
   "engines": {
     "node": ">=22.13"

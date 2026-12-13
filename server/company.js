@@ -19,11 +19,6 @@ export const COMPANY = {
     { days: 'Saturday', time: '9:00 AM – 4:00 PM' },
     { days: 'Sunday', time: 'Closed' },
   ],
-  hoursTa: [
-    { days: 'திங்கள் – வெள்ளி', time: 'காலை 9:00 – மாலை 5:30' },
-    { days: 'சனி', time: 'காலை 9:00 – மாலை 4:00' },
-    { days: 'ஞாயிறு', time: 'விடுமுறை' },
-  ],
   publishedFigures: '300+ satisfied customers and 100+ completed projects (as stated on the company website)',
   about:
     'APS Fabrication was founded in 2011 in Bangalore and has a team of 29 members. Most of its work is unique ' +
@@ -37,44 +32,32 @@ export const SERVICES = [
   {
     id: 'railings',
     en: 'Railings',
-    ta: 'கைப்பிடிகள் (Railings)',
     desc: 'Glass, pipe, bend, brass and MS railings for staircases, balconies and terraces.',
-    descTa: 'படிக்கட்டுகள், பால்கனிகள், மொட்டை மாடிகளுக்கு கண்ணாடி, பைப், வளைவு, பித்தளை மற்றும் MS கைப்பிடிகள்.',
   },
   {
     id: 'gates',
     en: 'Gates',
-    ta: 'கேட்டுகள் (Gates)',
     desc: 'SS and MS gates in wood, laser-cut and brass finishes, made to your design.',
-    descTa: 'உங்கள் வடிவமைப்பின்படி மரம், லேசர்-கட் மற்றும் பித்தளை ஃபினிஷில் SS / MS கேட்டுகள்.',
   },
   {
     id: 'roofing',
     en: 'Roofing',
-    ta: 'கூரை அமைப்பு (Roofing)',
     desc: 'Glass canopies and metal roofing structures built for strength and style.',
-    descTa: 'உறுதியும் அழகும் கொண்ட கண்ணாடி கேனோபி மற்றும் உலோகக் கூரை அமைப்புகள்.',
   },
   {
     id: 'rolling-shutters',
     en: 'Rolling Shutters',
-    ta: 'ரோலிங் ஷட்டர்கள் (Rolling Shutters)',
     desc: 'Secure, smooth-running shutters for shops, warehouses and homes.',
-    descTa: 'கடைகள், கிடங்குகள், வீடுகளுக்கு பாதுகாப்பான, சீராக இயங்கும் ஷட்டர்கள்.',
   },
   {
     id: 'window-grills',
     en: 'Window Grills',
-    ta: 'ஜன்னல் கிரில்கள் (Window Grills)',
     desc: 'Elegant grills that balance safety, ventilation and design.',
-    descTa: 'பாதுகாப்பு, காற்றோட்டம், வடிவமைப்பு மூன்றையும் சமநிலைப்படுத்தும் அழகான கிரில்கள்.',
   },
   {
     id: 'collapsible-gates',
     en: 'Collapsible Gates',
-    ta: 'மடிக்கும் கேட்டுகள் (Collapsible Gates)',
     desc: 'Space-saving gates with dependable strength and easy operation.',
-    descTa: 'இடத்தை மிச்சப்படுத்தும், உறுதியான, எளிதாக இயக்கக்கூடிய கேட்டுகள்.',
   },
 ];
 

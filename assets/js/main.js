@@ -60,7 +60,7 @@ navLinks.forEach((l) => {
   l.addEventListener('focus', () => moveIndicator(l));
 });
 navList.addEventListener('mouseleave', () => moveIndicator(activeLink));
-const spyMap = { home: 'home', about: 'about', services: 'services', projects: 'projects', why: 'projects', process: 'process', quote: 'contact', contact: 'contact' };
+const spyMap = { home: 'home', about: 'about', services: 'services', projects: 'projects', why: 'services', process: 'process', quote: 'contact', contact: 'contact' };
 const spy = new IntersectionObserver((entries) => {
   for (const e of entries) {
     if (!e.isIntersecting) continue;
@@ -557,31 +557,13 @@ form.addEventListener('submit', async (e) => {
 })();
 $('#year').textContent = new Date().getFullYear();
 
-/* ---------------- cursor & magnetic (desktop only) ---------------- */
+/* ---------------- magnetic buttons (desktop only) ---------------- */
 if (finePointer.matches && !reduceMotion.matches) {
-  root.classList.add('has-cursor');
-  const cur = $('.cursor');
-  let x = -100, y = -100, cx = x, cy = y;
-  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; cur.classList.remove('is-hidden'); }, { passive: true });
-  document.addEventListener('pointerleave', () => cur.classList.add('is-hidden'));
-  const loop = () => {
-    cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
-    cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-    requestAnimationFrame(loop);
-  };
-  loop();
-  document.addEventListener('pointerover', (e) => {
-    const t = e.target;
-    cur.classList.toggle('is-view', !!t.closest('.gitem__btn, .sdetail__thumbs button'));
-    cur.classList.toggle('is-link', !t.closest('.gitem__btn') && !!t.closest('a, button, select, label.drop'));
-    cur.classList.toggle('is-hidden', !!t.closest('input, textarea, iframe, dialog .lightbox__stage'));
-  });
-
   $$('[data-magnetic]').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.3}px)`;
+      el.style.transform = `translate(${dx * 0.08}px, ${dy * 0.14}px)`;
     });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });

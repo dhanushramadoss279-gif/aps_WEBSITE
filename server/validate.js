@@ -26,14 +26,14 @@ export function matchService(raw) {
   if (exact) return exact;
   // Most specific first ("collapsible gate" must not match "gate").
   const KEYWORDS = [
-    ['Collapsible Gates', /collaps|மடிக்கும்/],
-    ['Rolling Shutters', /shutter|ஷட்டர்/],
-    ['Window Grills', /grill|grille|கிரில்/],
-    ['Railings', /railing|handrail|balustrade|கைப்பிடி|ரெயிலிங்/],
-    ['Roofing', /roof|canopy|skylight|shed|கூரை|கேனோபி/],
-    ['Gates', /gate|கேட்/],
-    ['Metal Furniture', /furniture|table|sofa|chair|mirror|swing|பர்னிச்சர்|மேசை/],
-    ['Sculptures & Art', /sculpt|\bart\b|artwork|corten|சிற்ப/],
+    ['Collapsible Gates', /collaps/],
+    ['Rolling Shutters', /shutter/],
+    ['Window Grills', /grill|grille/],
+    ['Railings', /railing|handrail|balustrade/],
+    ['Roofing', /roof|canopy|skylight|shed/],
+    ['Gates', /gate/],
+    ['Metal Furniture', /furniture|table|sofa|chair|mirror|swing/],
+    ['Sculptures & Art', /sculpt|\bart\b|artwork|corten/],
   ];
   const hit = KEYWORDS.find(([, re]) => re.test(s));
   return hit ? hit[0] : 'Other';
@@ -54,7 +54,7 @@ export function validateEnquiry(input, { requireContactTime = false } = {}) {
     description: clean(input.description, 3000),
     budget: clean(input.budget, 80),
     contactTime: clean(input.contactTime, 80),
-    language: input.language === 'ta' ? 'ta' : 'en',
+    language: 'en',
   };
 
   if (v.name.length < 2) errors.name = 'Please enter your name.';
