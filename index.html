@@ -100,7 +100,16 @@
         <li><a href="#home" data-nav>Home</a></li>
         <li><a href="#about" data-nav>About</a></li>
         <li><a href="#projects" data-nav>Projects</a></li>
-        <li><a href="#services" data-nav>Services</a></li>
+        <li class="nav__dd"><a href="#services" data-nav>Services<svg class="nav__caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <ul class="nav__menu" aria-label="Services">
+            <li><a href="#services" data-open-service="railings">Railings</a></li>
+            <li><a href="#services" data-open-service="gates">Gates</a></li>
+            <li><a href="#services" data-open-service="roofing">Roofing</a></li>
+            <li><a href="#services" data-open-service="rolling-shutters">Rolling Shutters</a></li>
+            <li><a href="#services" data-open-service="window-grills">Window Grills</a></li>
+            <li><a href="#services" data-open-service="collapsible-gates">Collapsible Gates</a></li>
+          </ul>
+        </li>
         <li><a href="#process" data-nav>Process</a></li>
         <li><a href="#contact" data-nav>Contact</a></li>
         <li class="nav__indicator" aria-hidden="true"></li>
@@ -114,41 +123,42 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="home" aria-labelledby="hero-title">
-  <div class="hero__bg" data-parallax="0.12">
-    <img src="/assets/img/glass-canopy.webp" alt="Glass canopy and glass balcony railings by APS Fabrication" width="847" height="963" fetchpriority="high">
-  </div>
+  <div class="hero__stripes" aria-hidden="true"><i></i><i></i><i></i></div>
   <svg class="hero__skyline" viewBox="0 0 800 160" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path fill="currentColor" d="M0 160V120h30V96h24v24h20V70h34v50h18V88h26v32h22V52h16V30h10v22h16v68h20V96h30v24h18V78h28v42h24V60h36v60h16V100h22v20h30V84h26v36h18V66h32v54h20V92h24v28h28V74h30v46h22V104h26v16h24V86h28v34h30V96h22v64z"/></svg>
   <div class="wrap hero__in">
     <div class="hero__copy">
       <img class="hero__logo" src="/assets/images/aps-logo.png" alt="APS Fabrication – Artisans of Precision Steel" width="280" height="226">
-      <p class="eyebrow hero__eyebrow" data-reveal="fade">Artisans of Precision Steel · Bangalore</p>
       <h1 class="hero__title" id="hero-title">
         <span class="line"><span>Engineering Metal.</span></span>
         <span class="line"><span><em>Defining Spaces.</em></span></span>
       </h1>
-      <p class="hero__lead" data-reveal="fade"><strong>Architectural Metal Fabrication Solutions for a Stronger &amp; Modern Tomorrow.</strong>Railings, gates, roofing, shutters, grills and bespoke metal work for homes and businesses across Bangalore since 2011.</p>
+      <p class="hero__lead" data-reveal="fade">Architectural Metal Fabrication Solutions for a Stronger &amp; Modern Tomorrow.</p>
       <div class="hero__ctas" data-reveal="fade">
-        <a class="btn btn--primary" href="#projects" data-magnetic><span>Explore Our Projects</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--primary" href="#projects" data-magnetic><span>Explore Projects</span><svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--outline" href="#quote" data-magnetic><span>Request a Quote</span></a>
       </div>
-      <ul class="hero__svcs" data-reveal="fade" aria-label="Our services">
-        <li><a href="#services" data-open-service="railings"><span class="hero__svc-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h24M6 9v16M12 9v16M18 9v16M24 9v16M4 25h24M4 17h24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Railings</a></li>
-        <li><a href="#services" data-open-service="gates"><span class="hero__svc-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V10l6-4 6 4 6-4 6 4v17M4 14h24M10 6v21M16 10v17M22 6v21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gates</a></li>
-        <li><a href="#services" data-open-service="roofing"><span class="hero__svc-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 16 5l13 10M7 12v14h18V12M13 26v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Roofing</a></li>
-        <li><a href="#services" data-open-service="rolling-shutters"><span class="hero__svc-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5h24v4H4zM6 9v18h20V9M6 13h20M6 17h20M6 21h20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Shutters</a></li>
-        <li><a href="#services" data-open-service="window-grills"><span class="hero__svc-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 5h20v22H6zM6 12.3h20M6 19.6h20M12.7 5v22M19.3 5v22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Grills</a></li>
-        <li><a href="#services" data-open-service="collapsible-gates"><span class="hero__svc-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5v22M28 5v22M4 5l6 22M10 5l-6 22M10 5l6 22M16 5l-6 22M16 5l6 22M22 5l-6 22M22 5l6 22M28 5l-6 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Collapsible Gates</a></li>
-      </ul>
     </div>
+    <figure class="hero__media" data-reveal="clip">
+      <img src="/assets/img/glass-canopy.webp" alt="Glass canopy and glass balcony railings by APS Fabrication" width="847" height="963" fetchpriority="high">
+    </figure>
   </div>
-  <div class="band">
-    <p class="band__main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 9.2 8 10.5 4.6-1.3 8-5.5 8-10.5v-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Quality <i aria-hidden="true"></i> Innovation <i aria-hidden="true"></i> Reliability</p>
-    <p class="band__side">APS Fabrication<small>Bangalore, India</small></p>
-  </div>
+</section>
+
+<section class="features" aria-label="Why customers choose APS Fabrication">
+  <ul class="wrap features__list">
+    <li data-reveal="rise" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 9.2 8 10.5 4.6-1.3 8-5.5 8-10.5v-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Quality Work</span></li>
+    <li data-reveal="rise" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Innovative Design</span></li>
+    <li data-reveal="rise" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.3L21 4M21 3l1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reliable Service</span></li>
+    <li data-reveal="rise" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>On-Time Delivery</span></li>
+  </ul>
 </section>
 
 <!-- ============ ABOUT ============ -->
 <section class="about section" id="about" aria-labelledby="about-title">
+  <header class="wrap about__head">
+    <h2 class="h2 h2--lined" id="about-title" data-reveal="fade">About APS Fabrication</h2>
+    <p class="about__sub" data-reveal="fade">Your Trusted Partner in Architectural Metal Fabrication</p>
+  </header>
   <div class="wrap about__in">
     <div class="about__media" data-reveal="clip">
       <div class="about__img about__img--a"><img src="/assets/img/curved-glass-canopy.webp" alt="Curved glass canopy by APS Fabrication" width="847" height="963" loading="lazy"></div>
@@ -156,8 +166,7 @@
       <div class="about__est"><span>Est.</span><b>2011</b></div>
     </div>
     <div class="about__copy">
-      <p class="eyebrow" data-reveal="fade">01 — Who we are</p>
-      <h2 class="h2" id="about-title" data-reveal="lines">Metal work made for the space it lives in.</h2>
+      <h3 class="about__title" data-reveal="lines">Metal work made for the space it lives in.</h3>
       <p class="about__tagline">Artisans of Precision Steel</p>
       <p class="about__lead" data-reveal="fade">APS Fabrication was founded in 2011 with a team of 29 members, and has grown into one of the largest fabrication companies in Bangalore.</p>
       <p data-reveal="fade">Most of our work is unique architectural metal work, because customers often need specific metal structures with special requirements for their business or home. From glass railings and designer gates to luxury furniture bases and sculptures, we plan, design and build every project with care.</p>
@@ -177,7 +186,7 @@
   <div class="wrap">
     <header class="section-head section-head--split">
       <div>
-        <p class="eyebrow" data-reveal="fade">02 — Featured projects</p>
+        <p class="eyebrow" data-reveal="fade">Featured projects</p>
         <h2 class="h2" id="projects-title" data-reveal="lines">Work that speaks <em>for itself.</em></h2>
       </div>
       <p class="section-head__lead" data-reveal="fade">A selection of railings, gates, roofing, furniture, sculptures and architectural metal work from our portfolio. Tap any image to view it larger.</p>
@@ -289,7 +298,7 @@
 <section class="services section" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <header class="section-head">
-      <p class="eyebrow" data-reveal="fade">03 — Services</p>
+      <p class="eyebrow" data-reveal="fade">Services</p>
       <h2 class="h2" id="services-title" data-reveal="lines">What we <em>fabricate</em></h2>
       <p class="section-head__lead" data-reveal="fade">Custom fabrication designed around your space and finished to last. Choose a service to see examples from our work.</p>
     </header>
@@ -364,7 +373,7 @@
 <section class="why section section--alt" id="why" aria-labelledby="why-title">
   <div class="wrap">
     <header class="section-head">
-      <p class="eyebrow" data-reveal="fade">04 — Why APS Fabrication</p>
+      <p class="eyebrow" data-reveal="fade">Why APS Fabrication</p>
       <h2 class="h2" id="why-title" data-reveal="lines">Precision you can <em>live with</em> every day.</h2>
     </header>
     <ol class="why__grid" role="list">
@@ -407,7 +416,7 @@
   <div class="wrap">
     <header class="section-head section-head--split">
       <div>
-        <p class="eyebrow" data-reveal="fade">05 — How we work</p>
+        <p class="eyebrow" data-reveal="fade">How we work</p>
         <h2 class="h2" id="process-title" data-reveal="lines">From first call to <em>finished metal.</em></h2>
       </div>
       <p class="section-head__lead" data-reveal="fade">Four clear steps, the same for a single window grill or a complete set of railings and gates.</p>
@@ -443,10 +452,10 @@
 </section>
 
 <!-- ============ QUOTE ============ -->
-<section class="quote section section--dark" id="quote" aria-labelledby="quote-title">
+<section class="quote section section--alt" id="quote" aria-labelledby="quote-title">
   <div class="wrap quote__in">
     <div class="quote__intro">
-      <p class="eyebrow" data-reveal="fade">06 — Request a quote</p>
+      <p class="eyebrow" data-reveal="fade">Request a quote</p>
       <h2 class="h2" id="quote-title" data-reveal="lines">Let’s build <em>something lasting.</em></h2>
       <p data-reveal="fade">Share a few details about your project. Our team reviews every enquiry and contacts you to discuss the design and prepare a quotation.</p>
       <ul class="quote__points" data-reveal="fade">
@@ -540,7 +549,7 @@
   <div class="wrap">
     <header class="section-head section-head--split">
       <div>
-        <p class="eyebrow" data-reveal="fade">07 — Contact</p>
+        <p class="eyebrow" data-reveal="fade">Contact</p>
         <h2 class="h2" id="contact-title" data-reveal="lines">Visit, call <em>or write.</em></h2>
       </div>
       <p class="section-head__lead" data-reveal="fade">We’re in Shanthinagar, Bangalore. Reach us by phone, WhatsApp or email during office hours.</p>

@@ -205,7 +205,7 @@ svcItems.forEach((it) => {
   });
   it.addEventListener('mouseenter', () => { if (desktop.matches && finePointer.matches) activateService(it.dataset.service); });
 });
-$$('[data-open-service]').forEach((a) => a.addEventListener('click', () => activateService(a.dataset.openService)));
+$$('[data-open-service]').forEach((a) => a.addEventListener('click', () => { activateService(a.dataset.openService); if (a.closest('.nav__menu')) a.blur(); }));
 
 /* ---------------- quote prefill ---------------- */
 const form = $('#quote-form');
